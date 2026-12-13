@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Roses · Terms and Privacy</title>
+  <meta name="description" content="Terms of Service and Privacy Policy for Roses, the Discord bot for scrims, weekly player cards and the leaderboard.">
+  <link rel="icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Design pass: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07080d;
+      --surface: #0b0d14;
+      --raised: #11141c;
+      --line: rgb(238 240 245 / .08);
+      --line-strong: rgb(238 240 245 / .14);
+      --text: #eef0f5;
+      --text-2: #a3a9b8;
+      --muted: #7a8296;
+      --accent: #7fb2ff;
+      --accent-soft: rgb(127 178 255 / .12);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #f5f7fa;
+        --surface: #ffffff;
+        --raised: #eceff4;
+        --line: rgb(17 24 39 / .08);
+        --line-strong: rgb(17 24 39 / .14);
+        --text: #111827;
+        --text-2: #4b5565;
+        --muted: #6b7487;
+        --accent: #1d4ed8;
+        --accent-soft: rgb(29 78 216 / .08);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    /* ── top bar ── */
+    .bar {
+      position: sticky; top: 0; z-index: 10;
+      height: 64px; display: flex; align-items: center; gap: 24px;
+      padding: 0 32px; background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 500; font-size: 17px; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+    .tabs { display: flex; gap: 4px; margin-left: auto; padding: 4px; background: var(--raised); border-radius: 10px; }
+    .tabs a {
+      padding: 6px 14px; border-radius: 7px; color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: background-color .15s cubic-bezier(.22,1,.36,1), color .15s cubic-bezier(.22,1,.36,1);
+    }
+    .tabs a:hover { color: var(--text); }
+    .tabs a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+
+    /* ── hero: text on the calm left, the rose on the right ── */
+    .hero {
+      max-width: 1120px; margin: 0 auto; padding: 64px 32px 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .kicker { margin: 0 0 16px; color: var(--muted); font: 13px var(--mono); }
+    h1 { margin: 0 0 20px; font: 400 56px/1.04 var(--serif); letter-spacing: -.02em; }
+    .lead { margin: 0 0 24px; max-width: 30rem; color: var(--text-2); font-size: 18px; line-height: 28px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; color: var(--muted); font: 13px var(--mono); }
+    .meta b { color: var(--text-2); font-weight: 400; }
+    .frame {
+      position: relative; margin: 0; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--line-strong); background: #05060a;
+      box-shadow: 0 24px 64px rgb(0 0 0 / .35);
+    }
+    .frame img { display: block; width: 100%; height: auto; }
+    .frame figcaption {
+      position: absolute; left: 16px; bottom: 16px; padding: 4px 10px; border-radius: 6px;
+      background: rgb(7 8 13 / .7); color: #a3a9b8; font: 12px var(--mono); backdrop-filter: blur(6px);
+    }
+
+    /* ── document ── */
+    .layout { max-width: 1120px; margin: 0 auto; padding: 0 32px 96px; display: grid; grid-template-columns: 240px minmax(0, 680px); gap: 64px; }
+    .toc { position: sticky; top: 96px; align-self: start; }
+    .toc p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+    .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+    .toc a {
+      display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 8px;
+      color: var(--text-2); text-decoration: none; font-size: 14px; line-height: 20px;
+    }
+    .toc a:hover { background: var(--raised); color: var(--text); }
+    .toc a.on { background: var(--accent-soft); color: var(--text); }
+    .toc .n { color: var(--muted); font: 12px var(--mono); min-width: 18px; }
+
+    .doc[hidden] { display: none; }
+    .doc > header { padding-bottom: 24px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .doc > header h2 { margin: 0 0 8px; font: 400 40px/1.1 var(--serif); }
+    .doc > header p { margin: 0; color: var(--text-2); }
+    section { padding: 32px 0 8px; }
+    h3 { display: flex; gap: 12px; align-items: baseline; margin: 0 0 12px; font-size: 20px; line-height: 28px; font-weight: 500; }
+    h3 .n { color: var(--accent); font: 500 13px var(--mono); }
+    h4 { margin: 24px 0 8px; font-size: 15px; font-weight: 600; }
+    p, li { color: var(--text-2); }
+    p { margin: 0 0 16px; }
+    strong { color: var(--text); font-weight: 600; }
+    ul { margin: 0 0 16px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--muted); }
+    code { font: 13px var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--raised); color: var(--text); }
+
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 500; font-size: 13px; }
+    td:first-child { color: var(--text); white-space: nowrap; }
+    td { color: var(--text-2); }
+
+    .note { margin: 16px 0; padding: 16px 20px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); }
+    .note p:last-child { margin: 0; }
+    .contact {
+      margin-top: 40px; padding: 24px; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--surface); display: flex; gap: 16px; align-items: center;
+    }
+    .contact img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
+    .contact p { margin: 0; }
+    .contact b { color: var(--text); font-weight: 500; }
+    footer { border-top: 1px solid var(--line); padding: 24px 32px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
+      h1 { font-size: 40px; }
+      .layout { grid-template-columns: 1fr; gap: 0; }
+      .toc { display: none; }
+    }
+    @media (max-width: 560px) {
+      .bar { padding: 0 16px; gap: 12px; }
+      .hero, .layout { padding-left: 20px; padding-right: 20px; }
+      .doc > header h2 { font-size: 32px; }
+      td:first-child { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#terms"><img src="icon.png" alt="">Roses</a>
+    <div class="tabs" role="tablist">
+      <a href="#terms" id="tab-terms" role="tab">Terms</a>
+      <a href="#privacy" id="tab-privacy" role="tab">Privacy</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="kicker">Discord bot · legal</p>
+      <h1>Terms and privacy for Roses</h1>
+      <p class="lead">Roses hosts scrims, keeps weekly and monthly player cards, and runs the server leaderboard. This page says what you agree to when you use it, and exactly what it stores.</p>
+      <ul class="meta">
+        <li>Effective <b>14 December 2026</b></li>
+        <li>Updated <b>14 December 2026</b></li>
+      </ul>
+    </div>
+    <figure class="frame">
+      <img src="rose.jpg" alt="A blue rose glowing under a glass dome, in front of a white crown" width="736" height="414">
+      <figcaption>Roses</figcaption>
+    </figure>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <p id="toc-title">Terms of Service</p>
+      <ol id="toc"></ol>
+    </aside>
+
+    <main>
+      <!-- ═════════════ TERMS ═════════════ -->
+      <article class="doc" id="terms" aria-labelledby="terms-title">
+        <header>
+          <h2 id="terms-title">Terms of Service</h2>
+          <p>The rules for adding and using Roses.</p>
+        </header>
+
+        <section id="t-accept">
+          <h3><span class="n">01</span>Agreeing to these terms</h3>
+          <p>By adding Roses (“the bot”) to a Discord server, or by using its commands, buttons or chat in a server where it is present, you agree to these Terms. If you don't agree, remove the bot or stop using it.</p>
+          <p>They apply to everyone: the admin who added the bot, staff who set it up, hosts, raters and members.</p>
+        </section>
+
+        <section id="t-what">
+          <h3><span class="n">02</span>What the bot does</h3>
+          <ul>
+            <li><strong>Scrim hosting</strong>: hosts post scrims, players join or go on a sub list, the bot balances teams and sends reminders.</li>
+            <li><strong>Player cards</strong>: raters give players a weekly or monthly rating (an overall and six stats). Cards are built from the newest three ratings.</li>
+            <li><strong>Leaderboard and votes</strong>: weekly rating, monthly rating and community votes. Each member can vote once a day.</li>
+            <li><strong>AI chat</strong>: when you mention the bot it answers questions about scrims, ratings and your card (see section 06).</li>
+          </ul>
+          <p>Each server's data is kept separate. Roses is a fan-made community tool and is <strong>not affiliated</strong> with Discord, Roblox, Azure Latch or its developers, or the Blue Lock franchise.</p>
+        </section>
+
+        <section id="t-who">
+          <h3><span class="n">03</span>Who can use it</h3>
+          <ul>
+            <li>You must be at least 13, or the minimum age Discord requires where you live.</li>
+            <li>You must follow <a href="https://discord.com/terms" rel="noopener">Discord's Terms of Service</a> and <a href="https://discord.com/guidelines" rel="noopener">Community Guidelines</a>.</li>
+            <li>Adding or setting up the bot needs the right server permissions.</li>
+          </ul>
+        </section>
+
+        <section id="t-use">
+          <h3><span class="n">04</span>Acceptable use</h3>
+          <p>You agree not to use the bot to:</p>
+          <ul>
+            <li>Harass, threaten or harm anyone, including through ratings, reviews or votes.</li>
+            <li>Give ratings or reviews that are knowingly false, or use alt accounts to vote.</li>
+            <li>Get around cooldowns, permission checks or other limits.</li>
+            <li>Trick the AI into producing harmful, hateful, sexual or harassing content.</li>
+            <li>Spam commands or buttons in a way that disrupts the bot for others.</li>
+            <li>Impersonate the developer or misrepresent the bot's affiliations.</li>
+          </ul>
+          <div class="note"><p><strong>Zero tolerance.</strong> Using the bot to harm minors in any way leads to a permanent block and may be reported to Discord Trust &amp; Safety and to law enforcement.</p></div>
+        </section>
+
+        <section id="t-cards">
+          <h3><span class="n">05</span>Ratings, cards and scrims</h3>
+          <ul>
+            <li>Ratings, cards, tiers and votes have no real-world value and can't be exchanged for anything.</li>
+            <li>Ratings are given by each server's own raters. The developer doesn't review or change a server's ratings.</li>
+            <li>Scrims, teams and reminders are run by each server's hosts and staff, who are responsible for their decisions.</li>
+            <li>Data may be reset if needed to fix bugs or abuse. The card formula and features may change.</li>
+          </ul>
+        </section>
+
+        <section id="t-ai">
+          <h3><span class="n">06</span>AI replies</h3>
+          <p>AI replies are generated by a third-party language-model provider (currently <strong>Groq</strong>). By chatting with the bot you understand that:</p>
+          <ul>
+            <li>Replies are written automatically and can be wrong or unexpected. No person checks them before they're sent.</li>
+            <li>You shouldn't rely on them for legal, medical, financial or safety decisions.</li>
+            <li>Your question is sent to the provider to get a reply (see the Privacy Policy).</li>
+          </ul>
+        </section>
+
+        <section id="t-changes">
+          <h3><span class="n">07</span>Availability and changes</h3>
+          <ul>
+            <li>The bot is provided “as is”, with no promise of uptime.</li>
+            <li>Features and commands may be added, changed or removed at any time.</li>
+            <li>These Terms may be updated. Using the bot after an update means you accept the new Terms.</li>
+          </ul>
+        </section>
+
+        <section id="t-liability">
+          <h3><span class="n">08</span>Limitation of liability</h3>
+          <p>To the fullest extent the law allows, the developer isn't liable for indirect, incidental or consequential damages, including lost data or progress, server disruption, decisions made by server staff, or harm from AI replies.</p>
+        </section>
+
+        <section id="t-end">
+          <h3><span class="n">09</span>Ending access</h3>
+          <p>Users or servers that break these Terms may be blocked from the bot. You can remove the bot from your server at any time. To have a server's data deleted afterwards, contact the developer.</p>
+        </section>
+
+        <section id="t-law">
+          <h3><span class="n">10</span>Governing law</h3>
+          <p>These Terms are governed by the laws where the developer lives. Disputes are first handled through good-faith discussion.</p>
+        </section>
+
+        <div class="contact">
+          <img src="icon.png" alt="">
+          <p><b>Questions about these Terms?</b> Message the developer, <strong>funsparktv</strong>, on Discord.</p>
+        </div>
+      </article>
+
+      <!-- ═════════════ PRIVACY ═════════════ -->
+      <article class="doc" id="privacy" aria-labelledby="privacy-title">
+        <header>
+          <h2 id="privacy-title">Privacy Policy</h2>
+          <p>What Roses stores, why, who sees it, and how to have it deleted.</p>
+        </header>
+
+        <section id="p-overview">
+          <h3><span class="n">01</span>Overview</h3>
+          <p>Roses is a free community project. It stores only what it needs to run scrims, cards and the leaderboard. Your data is never sold, used for ads or used to train AI.</p>
+        </section>
+
+        <section id="p-collect">
+          <h3><span class="n">02</span>What we store</h3>
+          <h4>Per server</h4>
+          <table>
+            <thead><tr><th>Data</th><th>What it is</th></tr></thead>
+            <tbody>
+              <tr><td>Ratings</td><td>Your Discord user ID, the rater's user ID, whether it's weekly or monthly and which week or month, the overall score, six stat scores, an optional short review, and when it was given.</td></tr>
+              <tr><td>Votes</td><td>Who voted, who they voted for, and the day.</td></tr>
+              <tr><td>Scrims</td><td>The host's user ID, the channel and message IDs, start time, size, goals and region, the ping role, and the user IDs of players, subs and teams.</td></tr>
+              <tr><td>Settings</td><td>The server ID and the role and channel IDs set with <code>/setup</code>.</td></tr>
+            </tbody>
+          </table>
+          <h4>Not stored</h4>
+          <ul>
+            <li>The bot sees messages in channels it can read only to notice when it's mentioned. It doesn't save messages.</li>
+            <li>Your avatar is fetched to draw your card image and then thrown away. Card images aren't kept.</li>
+            <li>AI questions and replies aren't saved. The bot keeps no chat history.</li>
+          </ul>
+        </section>
+
+        <section id="p-use">
+          <h3><span class="n">03</span>How we use it</h3>
+          <ul>
+            <li>To host scrims, keep the player and sub lists, balance teams and send reminders.</li>
+            <li>To build weekly and monthly cards and the leaderboard.</li>
+            <li>To answer AI questions about your card and open scrims.</li>
+            <li>To prevent abuse, such as voting more than once a day.</li>
+          </ul>
+        </section>
+
+        <section id="p-share">
+          <h3><span class="n">04</span>Who receives data</h3>
+          <table>
+            <thead><tr><th>Service</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Discord</td><td>The platform the bot runs on (<a href="https://discord.com/privacy" rel="noopener">Discord Privacy Policy</a>).</td></tr>
+              <tr><td>Groq</td><td>Only when you mention the bot: your question, plus your card scores and vote count, the weekly top 5 by display name, and open scrims, so it can answer (<a href="https://groq.com/privacy-policy/" rel="noopener">Groq Privacy Policy</a>).</td></tr>
+              <tr><td>Hosting provider</td><td>Stores the bot's database on its servers.</td></tr>
+            </tbody>
+          </table>
+          <p>Ratings, cards and votes are visible to members of the same server through the bot's commands. Nothing is shared between servers.</p>
+        </section>
+
+        <section id="p-keep">
+          <h3><span class="n">05</span>How long we keep it</h3>
+          <p>Data is kept while the bot is in your server so cards and the leaderboard keep working. Old scrims stay in the database as a record. When a server removes the bot, its data can be deleted on request.</p>
+        </section>
+
+        <section id="p-rights">
+          <h3><span class="n">06</span>Your choices</h3>
+          <ul>
+            <li>Ask to see the data stored about you.</li>
+            <li>Ask to have your ratings, votes and scrim history deleted.</li>
+            <li>Ask a server's staff to remove you from a scrim or to stop rating you.</li>
+          </ul>
+          <p>Deleting your ratings removes your cards and your place on the leaderboard.</p>
+        </section>
+
+        <section id="p-kids">
+          <h3><span class="n">07</span>Children</h3>
+          <p>The bot is for people aged 13 or older, in line with Discord's rules. If you think a child under 13 has data in the bot, contact the developer and it will be deleted.</p>
+        </section>
+
+        <section id="p-security">
+          <h3><span class="n">08</span>Security</h3>
+          <p>The database is stored privately on the bot's host and isn't publicly accessible. No system is perfectly secure, but only the developer can access the data.</p>
+        </section>
+
+        <section id="p-changes">
+          <h3><span class="n">09</span>Changes to this policy</h3>
+          <p>If this policy changes, the date at the top of the page is updated. Using the bot after a change means you accept it.</p>
+        </section>
+
+        <div class="contact">
+          <img src="icon.png" alt="">
+          <p><b>Want your data or have a question?</b> Message the developer, <strong>funsparktv</strong>, on Discord.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer>Roses is a fan-made bot, not affiliated with Discord, Roblox or Blue Lock.</footer>
+
+  <script>
+  (() => {
+    const docs = { terms: "Terms of Service", privacy: "Privacy Policy" };
+    const toc = document.getElementById("toc");
+    let links = [];
+
+    function show(which) {
+      for (const id of Object.keys(docs)) {
+        document.getElementById(id).hidden = id !== which;
+        document.getElementById(`tab-${id}`).toggleAttribute("aria-current", id === which);
+        if (id === which) document.getElementById(`tab-${id}`).setAttribute("aria-current", "page");
+      }
+      document.getElementById("toc-title").textContent = docs[which];
+      toc.replaceChildren();
+      links = [...document.querySelectorAll(`#${which} section`)].map((sec) => {
+        const h = sec.querySelector("h3");
+        const a = document.createElement("a");
+        a.href = `#${sec.id}`;
+        a.innerHTML = `<span class="n">${h.querySelector(".n").textContent}</span>`;
+        a.append(h.lastChild.textContent);
+        const li = document.createElement("li");
+        li.append(a);
+        toc.append(li);
+        return [a, sec];
+      });
+    }
+
+    function route() {
+      const hash = location.hash.slice(1);
+      const sec = hash && document.getElementById(hash);
+      const which = docs[hash] ? hash : sec ? sec.closest(".doc")?.id || "terms" : "terms";
+      show(which);
+      if (sec && !docs[hash]) sec.scrollIntoView();
+    }
+
+    // Highlight the section you're reading in the side list.
+    addEventListener("scroll", () => {
+      let current = links[0];
+      for (const pair of links) if (pair[1].getBoundingClientRect().top < 140) current = pair;
+      for (const [a] of links) a.classList.toggle("on", current && a === current[0]);
+    }, { passive: true });
+
+    addEventListener("hashchange", route);
+    route();
+  })();
+  </script>
+</body>
+</html>
